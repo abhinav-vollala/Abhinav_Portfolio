@@ -7,19 +7,11 @@ import { Card, Chip, GithubIcon, Reveal, Section } from './ui';
 const asset = (file: string) => `${import.meta.env.BASE_URL}${file}`;
 
 function Featured() {
-  const [active, setActive] = useState(0);
   const [shot, setShot] = useState(0);
-  const project = featured[active];
+  const project = featured[0];
   const current = project.shots[shot];
   return (
     <Reveal>
-      <div className="mb-5 flex flex-wrap gap-2">
-        {featured.map((f, i) => (
-          <button key={f.tab} onClick={() => { setActive(i); setShot(0); }} aria-pressed={i === active} className={`cursor-pointer rounded-full px-5 py-2 text-sm font-semibold transition ${i === active ? 'bg-brand text-ink' : 'border border-line text-muted hover:text-fg'}`}>
-            {f.tab}
-          </button>
-        ))}
-      </div>
       <Card className="grid gap-8 p-6 sm:p-8 lg:grid-cols-[1fr_1.35fr]">
         <div className="relative flex flex-col">
           <p className="text-sm font-semibold text-brand">Featured project</p>
@@ -79,7 +71,7 @@ export function Work() {
           </button>
         ))}
       </div>
-      <motion.div layout className="grid gap-5 md:grid-cols-2">
+      <motion.div layout className="grid gap-5 md:grid-cols-3">
         <AnimatePresence mode="popLayout">
           {shown.map((p) => (
             <motion.div key={p.title} layout initial={{ opacity: 0, scale: 0.94 }} animate={{ opacity: 1, scale: 1 }} exit={{ opacity: 0, scale: 0.94 }} whileHover={{ y: -6 }}>
