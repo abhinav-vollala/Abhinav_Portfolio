@@ -232,7 +232,7 @@
 
   /* PROJECTS */
   #projects { background: var(--bg3); }
-  .projects-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 1.5rem; }
+  .projects-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(420px, 100%), 1fr)); gap: 1.5rem; }
   .project-card {
     background: var(--card); border: 1px solid var(--border);
     border-radius: 16px; padding: 2rem;
@@ -260,6 +260,8 @@
     text-decoration: none;
   }
   .project-link:hover { color: var(--accent); }
+
+  .project-soon { color: var(--muted); font-size: 0.8rem; }
 
   /* SKILLS */
   #skills { background: var(--bg2); }
@@ -459,7 +461,7 @@
             <div class="stat-label">CGPA</div>
           </div>
           <div class="stat-card">
-            <div class="stat-num">3+</div>
+            <div class="stat-num">4</div>
             <div class="stat-label">Projects</div>
           </div>
           <div class="stat-card">
@@ -523,6 +525,23 @@
     <div class="projects-grid">
 
       <div class="project-card reveal">
+        <div class="project-icon">🎓</div>
+        <h3>College Placement Portal</h3>
+        <p>A full-stack placement platform for students, recruiters and admins, with role-based login, server-side eligibility checks, tests and a CI pipeline.</p>
+        <div class="project-tags">
+          <span class="tag">TypeScript</span>
+          <span class="tag">React</span>
+          <span class="tag">Node.js</span>
+          <span class="tag">PostgreSQL</span>
+          <span class="tag">Prisma</span>
+          <span class="tag">GitHub Actions</span>
+        </div>
+        <div class="project-links">
+          <a href="https://github.com/abhinav-vollala/placement-portal" target="_blank" rel="noopener" class="project-link" title="View code"><i class="fab fa-github"></i></a>
+        </div>
+      </div>
+
+      <div class="project-card reveal">
         <div class="project-icon">🍔</div>
         <h3>FoodForU – Food Delivery App</h3>
         <p>A full-stack food delivery platform with real-time cart updates, user authentication, and a scalable Node.js backend connected to a React frontend.</p>
@@ -533,10 +552,7 @@
           <span class="tag">Node.js</span>
           <span class="tag">REST API</span>
         </div>
-        <div class="project-links">
-          <a href="https://github.com/abhinav-vollala" target="_blank" class="project-link" title="GitHub"><i class="fab fa-github"></i></a>
-          <a href="#" class="project-link" title="Live Demo"><i class="fas fa-external-link-alt"></i></a>
-        </div>
+        <div class="project-links"><span class="project-soon"><i class="fab fa-github"></i> Code coming soon</span></div>
       </div>
 
       <div class="project-card reveal">
@@ -550,10 +566,7 @@
           <span class="tag">Cosine Similarity</span>
           <span class="tag">Matplotlib</span>
         </div>
-        <div class="project-links">
-          <a href="https://github.com/abhinav-vollala" target="_blank" class="project-link" title="GitHub"><i class="fab fa-github"></i></a>
-          <a href="#" class="project-link" title="Live Demo"><i class="fas fa-external-link-alt"></i></a>
-        </div>
+        <div class="project-links"><span class="project-soon"><i class="fab fa-github"></i> Code coming soon</span></div>
       </div>
 
       <div class="project-card reveal">
@@ -567,10 +580,7 @@
           <span class="tag">SVM</span>
           <span class="tag">Flask</span>
         </div>
-        <div class="project-links">
-          <a href="https://github.com/abhinav-vollala" target="_blank" class="project-link" title="GitHub"><i class="fab fa-github"></i></a>
-          <a href="#" class="project-link" title="Live Demo"><i class="fas fa-external-link-alt"></i></a>
-        </div>
+        <div class="project-links"><span class="project-soon"><i class="fab fa-github"></i> Code coming soon</span></div>
       </div>
 
     </div>
@@ -718,10 +728,6 @@
             <div class="contact-link-icon"><i class="fas fa-envelope"></i></div>
             abhinavvollala@gmail.com
           </a>
-          <a href="tel:+919182218894" class="contact-link">
-            <div class="contact-link-icon"><i class="fas fa-phone"></i></div>
-            +91-9182218894
-          </a>
           <a href="https://linkedin.com/in/abhinav-vollala" target="_blank" class="contact-link">
             <div class="contact-link-icon"><i class="fab fa-linkedin"></i></div>
             linkedin.com/in/abhinav-vollala
@@ -732,36 +738,36 @@
           </a>
         </div>
       </div>
-      <div class="contact-form reveal">
+      <form class="contact-form reveal" onsubmit="handleSubmit(event)">
         <div class="form-row">
           <div class="form-group">
             <label>Your Name</label>
-            <input type="text" placeholder="John Doe">
+            <input type="text" name="name" placeholder="John Doe" required>
           </div>
           <div class="form-group">
             <label>Email Address</label>
-            <input type="email" placeholder="john@example.com">
+            <input type="email" name="email" placeholder="john@example.com" required>
           </div>
         </div>
         <div class="form-group">
           <label>Subject</label>
-          <input type="text" placeholder="Internship Opportunity">
+          <input type="text" name="subject" placeholder="Internship Opportunity" required>
         </div>
         <div class="form-group">
           <label>Message</label>
-          <textarea placeholder="Hi Abhinav, I'd like to discuss..."></textarea>
+          <textarea name="message" placeholder="Hi Abhinav, I'd like to discuss..." required></textarea>
         </div>
-        <button class="form-submit" onclick="handleSubmit(this)">
-          <i class="fas fa-paper-plane"></i> &nbsp;Send Message
+        <button type="submit" class="form-submit">
+          <i class="fas fa-paper-plane"></i> &nbsp;Send Email
         </button>
-      </div>
+      </form>
     </div>
   </div>
 </section>
 
 <!-- FOOTER -->
 <footer>
-  <p>Designed & Built with <span>♥</span> by <span>Abhinav Vollala</span> &nbsp;·&nbsp; 2025</p>
+  <p>Designed & Built with <span>♥</span> by <span>Abhinav Vollala</span> &nbsp;·&nbsp; 2026</p>
 </footer>
 
 <script>
@@ -860,14 +866,14 @@ function toggleMenu() {
   document.getElementById('mobile-menu').classList.toggle('open');
 }
 
-// FORM SUBMIT MOCK
-function handleSubmit(btn) {
-  btn.innerHTML = '<i class="fas fa-check"></i> &nbsp;Message Sent!';
-  btn.style.background = 'linear-gradient(135deg, #10b981, #059669)';
-  setTimeout(() => {
-    btn.innerHTML = '<i class="fas fa-paper-plane"></i> &nbsp;Send Message';
-    btn.style.background = '';
-  }, 3000);
+// CONTACT FORM: opens the visitor's email app with the message filled in
+function handleSubmit(e) {
+  e.preventDefault();
+  const f = new FormData(e.target);
+  const body = `${f.get('message')}
+
+From: ${f.get('name')} (${f.get('email')})`;
+  window.location.href = `mailto:abhinavvollala@gmail.com?subject=${encodeURIComponent(f.get('subject'))}&body=${encodeURIComponent(body)}`;
 }
 </script>
 </body>
