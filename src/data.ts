@@ -55,8 +55,9 @@ export const projects: Project[] = [
     title: 'Resume Match Maker',
     emoji: '📄',
     category: 'AI / ML',
-    text: 'Resume analyzer that scores resumes against job descriptions using TF-IDF and cosine similarity, with visualizations.',
-    tags: ['Python', 'NLP', 'TF-IDF', 'Matplotlib'],
+    text: 'Scores a resume against a job description using skill matching, sentence embeddings and TF-IDF, and explains the result.',
+    tags: ['FastAPI', 'Sentence Transformers', 'TF-IDF', 'Next.js'],
+    code: 'https://github.com/abhinav-vollala/ResumeMatch-AI',
   },
   {
     title: 'Diabetes Prediction',
