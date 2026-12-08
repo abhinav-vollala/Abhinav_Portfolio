@@ -1,38 +1,48 @@
 import { ArrowUpRight, Check } from 'lucide-react';
 import { AnimatePresence, motion } from 'motion/react';
 import { useState } from 'react';
-import { portalShots, projects, type Category } from './data';
+import { featured, projects, type Category } from './data';
 import { Card, Chip, GithubIcon, Reveal, Section } from './ui';
 
 const asset = (file: string) => `${import.meta.env.BASE_URL}${file}`;
 
 function Featured() {
+  const [active, setActive] = useState(0);
   const [shot, setShot] = useState(0);
+  const project = featured[active];
+  const current = project.shots[shot];
   return (
     <Reveal>
+      <div className="mb-5 flex flex-wrap gap-2">
+        {featured.map((f, i) => (
+          <button key={f.tab} onClick={() => { setActive(i); setShot(0); }} aria-pressed={i === active} className={`cursor-pointer rounded-full px-5 py-2 text-sm font-semibold transition ${i === active ? 'bg-brand text-ink' : 'border border-line text-muted hover:text-fg'}`}>
+            {f.tab}
+          </button>
+        ))}
+      </div>
       <Card className="grid gap-8 p-6 sm:p-8 lg:grid-cols-[1fr_1.35fr]">
         <div className="relative flex flex-col">
           <p className="text-sm font-semibold text-brand">Featured project</p>
-          <h3 className="mt-2 font-display text-2xl font-bold sm:text-3xl">College Placement Portal</h3>
-          <p className="mt-4 text-muted">One platform where students apply for jobs, recruiters manage applicants and admins oversee the whole process.</p>
+          <h3 className="mt-2 font-display text-2xl font-bold sm:text-3xl">{project.title}</h3>
+          <p className="mt-4 text-muted">{project.text}</p>
           <ul className="mt-5 space-y-2 text-sm">
-            {['Role-based login with JWT', 'Eligibility rules enforced on the server', 'Backend and frontend tests', 'CI with GitHub Actions'].map((f) => (
+            {project.points.map((f) => (
               <li key={f} className="flex gap-2">
                 <Check size={18} className="shrink-0 text-brand" /> {f}
               </li>
             ))}
           </ul>
           <div className="mt-6 flex flex-wrap gap-2">
-            {['TypeScript', 'React', 'Node.js', 'Express', 'PostgreSQL', 'Prisma'].map((t) => <Chip key={t}>{t}</Chip>)}
+            {project.tags.map((t) => <Chip key={t}>{t}</Chip>)}
           </div>
-          <a href="https://github.com/abhinav-vollala/placement-portal" target="_blank" rel="noopener" className="mt-7 inline-flex w-fit items-center gap-2 rounded-full border border-line px-5 py-2.5 font-semibold transition hover:border-brand hover:text-brand">
+          <a href={project.code} target="_blank" rel="noopener" className="mt-7 inline-flex w-fit items-center gap-2 rounded-full border border-line px-5 py-2.5 font-semibold transition hover:border-brand hover:text-brand">
             <GithubIcon /> View code <ArrowUpRight size={16} />
           </a>
         </div>
         <div className="relative min-w-0">
           <div className="mb-3 flex flex-wrap gap-2">
-            {portalShots.map((s, i) => (
-              <button key={s.file} onClick={() => setShot(i)} aria-pressed={i === shot} className={`cursor-pointer rounded-full px-4 py-1.5 text-sm transition ${i === shot ? 'bg-brand text-ink' : 'border border-line text-muted hover:text-fg'}`}>
+            {project.shots.map((s, i) => (
+              <button key={s.file} onClick={() => setShot(i)} aria-pressed={i === shot} className={`cursor-pointer rounded-full px-4 py-1.5 text-sm transition ${i === shot ? 'bg-fg text-bg' : 'border border-line text-muted hover:text-fg'}`}>
                 {s.label}
               </button>
             ))}
@@ -45,7 +55,7 @@ function Featured() {
             </div>
             <div className="aspect-[16/10]">
               <AnimatePresence mode="wait">
-                <motion.img key={shot} src={asset(portalShots[shot].file)} alt={`${portalShots[shot].label} screen of the placement portal`} className="h-full w-full object-cover object-top" initial={{ opacity: 0 }} animate={{ opacity: 1 }} exit={{ opacity: 0 }} transition={{ duration: 0.2 }} />
+                <motion.img key={current.file} src={asset(current.file)} alt={`${current.label} screen of ${project.title}`} className="h-full w-full object-cover object-top" initial={{ opacity: 0 }} animate={{ opacity: 1 }} exit={{ opacity: 0 }} transition={{ duration: 0.2 }} />
               </AnimatePresence>
             </div>
           </div>
@@ -69,7 +79,7 @@ export function Work() {
           </button>
         ))}
       </div>
-      <motion.div layout className="grid gap-5 md:grid-cols-3">
+      <motion.div layout className="grid gap-5 md:grid-cols-2">
         <AnimatePresence mode="popLayout">
           {shown.map((p) => (
             <motion.div key={p.title} layout initial={{ opacity: 0, scale: 0.94 }} animate={{ opacity: 1, scale: 1 }} exit={{ opacity: 0, scale: 0.94 }} whileHover={{ y: -6 }}>

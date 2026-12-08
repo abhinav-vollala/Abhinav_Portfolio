@@ -31,7 +31,7 @@ export function Card({ children, className = '' }: { children: ReactNode; classN
 
 export function Section({ id, kicker, title, children }: { id: string; kicker: string; title: string; children: ReactNode }) {
   return (
-    <section id={id} className="mx-auto max-w-6xl px-5 py-20">
+    <section id={id} className="mx-auto max-w-6xl overflow-x-clip px-5 py-20">
       <Reveal>
         <p className="text-sm font-semibold tracking-widest text-brand uppercase">{kicker}</p>
         <h2 className="mt-2 mb-10 font-display text-3xl font-bold sm:text-4xl">{title}</h2>
