@@ -79,8 +79,8 @@ export function Work() {
                 <p className="mt-2 flex-1 text-sm text-muted">{p.text}</p>
                 <div className="mt-5 flex flex-wrap gap-2">{p.tags.map((t) => <Chip key={t}>{t}</Chip>)}</div>
                 {p.code ? (
-                  <a href={p.code} target="_blank" rel="noopener" className="relative mt-5 inline-flex items-center gap-2 text-sm font-semibold text-brand">
-                    <GithubIcon size={16} /> View code
+                  <a href={p.code} target="_blank" rel="noopener" className="relative mt-5 inline-flex w-fit items-center gap-2 rounded-full border border-line px-5 py-2.5 font-semibold transition hover:border-brand hover:text-brand">
+                    <GithubIcon /> View code <ArrowUpRight size={16} />
                   </a>
                 ) : (
                   <p className="mt-5 inline-flex items-center gap-2 text-xs text-muted">
