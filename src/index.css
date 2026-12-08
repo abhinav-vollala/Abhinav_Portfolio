@@ -1,0 +1,73 @@
+@import 'tailwindcss';
+
+@theme inline {
+  --color-bg: var(--bg);
+  --color-card: var(--card);
+  --color-line: var(--line);
+  --color-fg: var(--fg);
+  --color-muted: var(--muted);
+  --color-brand: var(--brand);
+  --color-surface: var(--surface);
+  --color-ink: #141414;
+  --font-sans: 'Inter Variable', system-ui, sans-serif;
+  --font-display: 'Space Grotesk Variable', system-ui, sans-serif;
+}
+
+:root {
+  --bg: #121212;
+  --card: rgb(255 255 255 / 0.03);
+  --surface: #1d1d1d;
+  --line: rgb(255 255 255 / 0.09);
+  --fg: #f3f3f3;
+  --muted: #a3a3a3;
+  --brand: #ff7a1a;
+  --signal: #ffd9a8;
+  color-scheme: dark;
+}
+:root[data-theme='light'] {
+  --bg: #f7f6f4;
+  --card: #ffffff;
+  --surface: #ebe9e5;
+  --line: rgb(0 0 0 / 0.1);
+  --fg: #171717;
+  --muted: #5c5c5c;
+  --brand: #c85400;
+  --signal: #a04300;
+  color-scheme: light;
+}
+
+html { scroll-behavior: smooth; }
+body { background: var(--bg); color: var(--fg); font-family: var(--font-sans); overflow-x: hidden; }
+section { scroll-margin-top: 4rem; }
+
+/* card with a glow that follows the mouse (--x / --y are set in ui.tsx) */
+.spot { position: relative; border: 1px solid var(--line); background: var(--card); border-radius: 1.25rem; }
+.spot::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  border-radius: inherit;
+  background: radial-gradient(420px circle at var(--x, 50%) var(--y, 50%), rgb(255 122 26 / 0.12), transparent 45%);
+  opacity: 0;
+  transition: opacity 0.3s;
+  pointer-events: none;
+}
+.spot:hover::before { opacity: 1; }
+
+/* the "catch me" node, in the same colours as the neural network */
+.node-halo { background: radial-gradient(circle, rgb(255 138 40 / 0.55), rgb(255 138 40 / 0.18) 45%, transparent 70%); }
+.node-core {
+  background: radial-gradient(circle, #fff6e8 0%, #ffd9a8 35%, #ff8a28 100%);
+  box-shadow: 0 0 6px 1px rgb(255 190 110 / 0.9), 0 0 16px 4px rgb(255 138 40 / 0.55);
+}
+
+/* scrolling strip of technology logos */
+.marquee { mask-image: linear-gradient(90deg, transparent, #000 12%, #000 88%, transparent); }
+.marquee-track { animation: slide 40s linear infinite; }
+.marquee:hover .marquee-track { animation-play-state: paused; }
+@keyframes slide { to { transform: translateX(-50%); } }
+
+@media (prefers-reduced-motion: reduce) {
+  .marquee-track { animation: none; }
+  html { scroll-behavior: auto; }
+}
