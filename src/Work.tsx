@@ -6,9 +6,8 @@ import { Card, Chip, GithubIcon, Reveal, Section } from './ui';
 
 const asset = (file: string) => `${import.meta.env.BASE_URL}${file}`;
 
-function Featured() {
+function Featured({ project }: { project: (typeof featured)[number] }) {
   const [shot, setShot] = useState(0);
-  const project = featured[0];
   const current = project.shots[shot];
   return (
     <Reveal>
@@ -47,7 +46,7 @@ function Featured() {
             </div>
             <div className="aspect-[16/10]">
               <AnimatePresence mode="wait">
-                <motion.img key={current.file} src={asset(current.file)} alt={`${current.label} screen of ${project.title}`} className="h-full w-full object-cover object-top" initial={{ opacity: 0 }} animate={{ opacity: 1 }} exit={{ opacity: 0 }} transition={{ duration: 0.2 }} />
+                <motion.img key={current.file} src={asset(current.file)} alt={`${current.label} screen of ${project.title}`} className="h-full w-full object-contain object-top" initial={{ opacity: 0 }} animate={{ opacity: 1 }} exit={{ opacity: 0 }} transition={{ duration: 0.2 }} />
               </AnimatePresence>
             </div>
           </div>
@@ -63,14 +62,17 @@ export function Work() {
   const shown = projects.filter((p) => filter === 'All' || p.category === filter);
   return (
     <Section id="work" kicker="Work" title="Things I've built">
-      <Featured />
-      <div className="mt-12 mb-6 flex flex-wrap gap-2">
+      <div className="space-y-8">
+        {featured.map((p) => <Featured key={p.title} project={p} />)}
+      </div>
+      <h3 className="mt-16 mb-6 font-display text-2xl font-bold">More projects</h3>
+      {projects.length > 2 && <div className="mb-6 flex flex-wrap gap-2">
         {(['All', 'Full-stack', 'AI / ML'] as const).map((f) => (
           <button key={f} onClick={() => setFilter(f)} aria-pressed={f === filter} className={`cursor-pointer rounded-full px-5 py-2 text-sm font-medium transition ${f === filter ? 'bg-fg text-bg' : 'border border-line text-muted hover:text-fg'}`}>
             {f}
           </button>
         ))}
-      </div>
+      </div>}
       <motion.div layout className="grid gap-5 md:grid-cols-3">
         <AnimatePresence mode="popLayout">
           {shown.map((p) => (

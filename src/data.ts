@@ -38,6 +38,33 @@ export const featured = [
       { label: 'Admin', file: 'portal-admin-dash.png' },
     ],
   },
+  {
+    title: 'FoodForU',
+    text: 'A food delivery platform where you order, check out with coupons and watch your rider move on a live map, while admins run the kitchen from a live order board.',
+    points: ['Server-side pricing with coupons, tips and GST', 'Live rider map and ETA over Socket.IO', 'Admin dashboard, order board and menu management', 'End-to-end API tests'],
+    tags: ['React', 'Node.js', 'Express', 'MongoDB', 'Socket.IO'],
+    code: 'https://github.com/abhinav-vollala/FoodForU',
+    shots: [
+      { label: 'Home', file: 'foodforu-home.png' },
+      { label: 'Menu', file: 'foodforu-menu.png' },
+      { label: 'Checkout', file: 'foodforu-checkout.png' },
+      { label: 'Live tracking', file: 'foodforu-tracking.png' },
+      { label: 'Admin', file: 'foodforu-admin.png' },
+    ],
+  },
+  {
+    title: 'ResumeMatch AI',
+    text: 'Upload a resume, paste a job description, and see a match score out of 100, the skills you have and miss, and the reasons behind the number.',
+    points: ['Six weighted signals, including sentence embeddings and TF-IDF', 'PDF and DOCX parsing with matched and missing skills', 'Language model runs locally, no external AI API', 'FastAPI backend with a Next.js frontend'],
+    tags: ['FastAPI', 'Python', 'Sentence Transformers', 'scikit-learn', 'Next.js', 'TypeScript'],
+    code: 'https://github.com/abhinav-vollala/ResumeMatch-AI',
+    shots: [
+      { label: 'Home', file: 'resume-home.png' },
+      { label: 'Upload', file: 'resume-upload.png' },
+      { label: 'Match score', file: 'resume-result.png' },
+      { label: 'Skills', file: 'resume-skills.png' },
+    ],
+  },
 ];
 
 export type Category = 'Full-stack' | 'AI / ML';
@@ -53,22 +80,6 @@ type Project = {
 };
 
 export const projects: Project[] = [
-  {
-    title: 'FoodForU',
-    emoji: '🍔',
-    category: 'Full-stack',
-    text: 'Food delivery platform with coupons, server-side pricing and a live map that follows your rider, plus an admin dashboard and order board.',
-    tags: ['MongoDB', 'Express', 'React', 'Node.js', 'Socket.IO'],
-    code: 'https://github.com/abhinav-vollala/FoodForU',
-  },
-  {
-    title: 'Resume Match Maker',
-    emoji: '📄',
-    category: 'AI / ML',
-    text: 'Scores a resume against a job description using skill matching, sentence embeddings and TF-IDF, and explains the result.',
-    tags: ['FastAPI', 'Sentence Transformers', 'TF-IDF', 'Next.js'],
-    code: 'https://github.com/abhinav-vollala/ResumeMatch-AI',
-  },
   {
     title: 'Diabetes Prediction',
     emoji: '🩺',
