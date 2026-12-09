@@ -57,8 +57,9 @@ export const projects: Project[] = [
     title: 'FoodForU',
     emoji: '🍔',
     category: 'Full-stack',
-    text: 'Food delivery platform with real-time cart updates, user authentication and a Node.js backend connected to a React frontend.',
-    tags: ['MongoDB', 'Express', 'React', 'Node.js'],
+    text: 'Food delivery platform with coupons, server-side pricing and a live map that follows your rider, plus an admin dashboard and order board.',
+    tags: ['MongoDB', 'Express', 'React', 'Node.js', 'Socket.IO'],
+    code: 'https://github.com/abhinav-vollala/FoodForU',
   },
   {
     title: 'Resume Match Maker',
