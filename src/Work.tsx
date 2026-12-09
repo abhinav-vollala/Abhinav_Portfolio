@@ -19,7 +19,7 @@ function Featured({ project }: { project: (typeof featured)[number] }) {
           <ul className="mt-5 space-y-2 text-sm">
             {project.points.map((f) => (
               <li key={f} className="flex gap-2">
-                <Check size={18} className="shrink-0 text-brand" /> {f}
+                <Check size={18} className="shrink-0 text-emerald-400" /> {f}
               </li>
             ))}
           </ul>
