@@ -1,4 +1,4 @@
-import { Award, BriefcaseBusiness, GraduationCap, ShieldCheck } from 'lucide-react';
+import { Award, BrainCircuit, BriefcaseBusiness, GraduationCap, ShieldCheck } from 'lucide-react';
 import { motion, useScroll, useSpring } from 'motion/react';
 import { useRef } from 'react';
 import { Card, Chip, Reveal, Section } from './ui';
@@ -30,6 +30,7 @@ const steps = [
 ];
 
 const certificates = [
+  { Icon: BrainCircuit, title: 'Artificial Intelligence Fundamentals', issuer: 'IBM SkillsBuild' },
   { Icon: Award, title: 'Python for Data Science', issuer: 'NPTEL' },
   { Icon: ShieldCheck, title: 'Introduction to Cybersecurity', issuer: 'Cisco Networking Academy' },
 ];
@@ -92,7 +93,7 @@ export default function Journey() {
       <Reveal>
         <h3 className="mt-16 mb-5 text-center font-display text-2xl font-semibold">Certifications</h3>
       </Reveal>
-      <div className="grid gap-5 sm:grid-cols-2">
+      <div className="grid gap-5 sm:grid-cols-2 lg:grid-cols-3">
         {certificates.map(({ Icon, title, issuer }, i) => (
           <Reveal key={title} delay={i * 0.1}>
             <motion.div whileHover={{ y: -6 }} className="h-full">

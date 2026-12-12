@@ -20,7 +20,7 @@ export const sections = [
 export const stats = [
   { value: 8.02, decimals: 2, label: 'CGPA' },
   { value: 4, decimals: 0, label: 'Projects' },
-  { value: 2, decimals: 0, label: 'Certifications' },
+  { value: 3, decimals: 0, label: 'Certifications' },
   { value: 1, decimals: 0, label: 'Internship' },
 ];
 
