@@ -1,6 +1,7 @@
 import { ArrowRight, Download, Mail } from 'lucide-react';
 import { animate, AnimatePresence, motion, useInView } from 'motion/react';
 import { useEffect, useRef, useState } from 'react';
+import NeuralSphere from './NeuralSphere';
 import { profile, resume, stats } from './data';
 import { GithubIcon, LinkedinIcon } from './ui';
 
@@ -84,6 +85,9 @@ export default function Hero() {
             ))}
           </dl>
         </motion.div>
+        <div className="relative flex h-[22rem] w-full min-w-0 justify-center lg:h-[32rem]">
+          <NeuralSphere />
+        </div>
       </div>
     </header>
   );
