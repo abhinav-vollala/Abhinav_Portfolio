@@ -1,7 +1,6 @@
 import { ArrowRight, Download, Mail } from 'lucide-react';
 import { animate, AnimatePresence, motion, useInView } from 'motion/react';
 import { useEffect, useRef, useState } from 'react';
-import CatchMe from './CatchMe';
 import { profile, resume, stats } from './data';
 import { GithubIcon, LinkedinIcon } from './ui';
 
@@ -85,7 +84,6 @@ export default function Hero() {
             ))}
           </dl>
         </motion.div>
-        <CatchMe />
       </div>
     </header>
   );
