@@ -65,6 +65,7 @@ export function Work() {
       <div className="space-y-8">
         {featured.map((p) => <Featured key={p.title} project={p} />)}
       </div>
+      {projects.length > 0 && <>
       <h3 className="mt-16 mb-6 font-display text-2xl font-bold">More projects</h3>
       {projects.length > 2 && <div className="mb-6 flex flex-wrap gap-2">
         {(['All', 'Full-stack', 'AI / ML'] as const).map((f) => (
@@ -96,6 +97,7 @@ export function Work() {
           ))}
         </AnimatePresence>
       </motion.div>
+      </>}
     </Section>
   );
 }

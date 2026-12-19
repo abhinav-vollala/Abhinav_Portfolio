@@ -39,6 +39,20 @@ export const featured = [
     ],
   },
   {
+    title: 'ServiceDesk AI',
+    text: 'An IT service desk where employees raise tickets or ask an AI assistant, agents get AI help, and a local workflow engine routes tickets, tracks SLA clocks and escalates with admin approval.',
+    points: ['Workflow engine with SLA pause, retries, crash recovery and duplicate-run protection', 'Admin approval for Critical escalation; automation never overrides a person', 'Answers quoted from uploaded PDFs with page citations, or it says it does not know', '524 backend and 92 frontend tests, plus a held-out evaluation set'],
+    tags: ['Python', 'FastAPI', 'SQLAlchemy', 'SQLite', 'React', 'Tailwind CSS'],
+    code: 'https://github.com/abhinav-vollala/servicedesk-ai',
+    shots: [
+      { label: 'AI assistant', file: 'servicedesk-assistant.png' },
+      { label: 'Agent view', file: 'servicedesk-agent.png' },
+      { label: 'Workflow history', file: 'servicedesk-workflow.png' },
+      { label: 'Approvals', file: 'servicedesk-approvals.png' },
+      { label: 'Admin', file: 'servicedesk-dashboard.png' },
+    ],
+  },
+  {
     title: 'FoodForU',
     text: 'A food delivery platform where you order, check out with coupons and watch your rider move on a live map, while admins run the kitchen from a live order board.',
     points: ['Server-side pricing with coupons, tips and GST', 'Live rider map and ETA over Socket.IO', 'Admin dashboard, order board and menu management', 'End-to-end API tests'],
@@ -79,12 +93,5 @@ type Project = {
   code?: string;
 };
 
-export const projects: Project[] = [
-  {
-    title: 'Diabetes Prediction',
-    emoji: '🩺',
-    category: 'AI / ML',
-    text: 'Predicts diabetes risk with Logistic Regression and SVM, with a web interface for input and results.',
-    tags: ['Python', 'scikit-learn', 'SVM', 'Flask'],
-  },
-];
+/** Smaller projects. While this is empty the "More projects" block is hidden. */
+export const projects: Project[] = [];
